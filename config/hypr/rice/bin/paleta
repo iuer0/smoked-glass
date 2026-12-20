@@ -30,7 +30,7 @@ def fitxers():
         "/xdg-data/color-schemes/CromFosc.colors", "/xdg-data/themes/CromFoscVBox/gtk-3.0/gtk.css",
         "/kvantum/CromVidre/CromVidre.svg", "/kvantum/CromVidre/CromVidre.kvconfig")]      # tema de Kvantum (kvantum/genera.py)
     llista += [HYPR + "/hyprland.lua", HYPR + "/hyprlock.conf",
-               HOME + "/.config/fastfetch/config.jsonc",
+               HOME + "/.config/fastfetch/config.jsonc", RICE + "/fastfetch/dades.jsonc",
                HOME + "/.config/spicetify/Themes/CromFosc/color.ini",
                HOME + "/.config/spicetify/Themes/CromFosc/user.css",
                HOME + "/.config/MangoHud/MangoHud.conf"]      # indicador de FPS dels jocs

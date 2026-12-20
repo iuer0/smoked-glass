@@ -205,7 +205,8 @@ All in `config/hypr/rice/bin`.
 | `on-soc`, `gps-mobil` | Where the computer is, for the weather: GeoClue with nearby Wi-Fi, or a phone's GPS over Bluetooth |
 | `calendari` | Downloads your Google Calendar (secret iCal address) for the calendar |
 | `cursor`, `cursor-posa` | Draws the cursor theme in the palette colour; applies a cursor everywhere |
-| `fastfetch`, `fastfetch-logo` | fastfetch drawn in two boxes with icons next to the palette logo (data from `rice/fastfetch/dades.jsonc`); draws the logo |
+| `fastfetch` | fastfetch with the stock logo and the data drawn in two boxes with icons, in the palette colours (`rice/fastfetch/dades.jsonc`); with arguments it runs the plain fastfetch |
+| `fastfetch-logo` | Draws the old "i0." text logo (`rice/fastfetch/arch-i0.txt`), no longer used by default |
 | `steam`, `epic` | Steam and the Epic Games launcher on the NVIDIA GPU, with gaming settings |
 | `discord` | Discord on the AMD GPU only, so it doesn't keep the NVIDIA one awake |
 | `teclat` | Keyboard backlight in the palette colours (HP OMEN 4-zone, needs the `omen-rgb-keyboard` driver; does nothing without it) |

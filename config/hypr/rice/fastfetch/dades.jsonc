@@ -2,8 +2,24 @@
   // Les dades que bin/fastfetch dibuixa en caixes (config.jsonc, en canvi, només porta el logo i els colors).
   // Una línia "Clau: valor" per mòdul, sense logo ni colors.
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
-  "logo": { "type": "none" },
-  "display": { "pipe": true, "separator": ": " },
+  // Els colors són els de la paleta (bin/paleta els recoloreja): bin/fastfetch els fa servir per a les caixes i els punts.
+  // El logo és el de sèrie del fastfetch.
+  "logo": {
+    "type": "none",
+    "color": {
+      "1": "38;2;255;204;168",
+      "2": "38;2;242;166;107",
+      "3": "38;2;200;112;60",
+      "4": "38;2;248;233;220",
+      "5": "38;2;214;187;167",
+      "6": "38;2;224;169;154",
+      "7": "38;2;140;74;38"
+    }
+  },
+  "display": {
+    "pipe": true, "separator": ": ",
+    "color": { "keys": "38;2;242;166;107", "title": "38;2;255;189;138" }
+  },
   "modules": [
     { "type": "os", "key": "OS" },
     { "type": "host", "key": "Host" },

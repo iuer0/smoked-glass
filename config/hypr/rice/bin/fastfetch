@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""fastfetch amb caixes: el logo "i0." a l'esquerra i, a la dreta, dues caixes amb icones (el sistema i la màquina) i una
+"""fastfetch amb caixes: el logo de sèrie a l'esquerra i, a la dreta, dues caixes amb icones (el sistema i la màquina) i una
 filera de punts amb els colors de la paleta. Les dades les dona fastfetch (rice/fastfetch/dades.jsonc); aquí només es
-dibuixa. Els colors són els de ~/.config/fastfetch/config.jsonc, que bin/paleta recoloreja.
+dibuixa. Els colors són els de rice/fastfetch/dades.jsonc, que bin/paleta recoloreja.
 
   fastfetch            el dibuix de caixes
   fastfetch ARGS...    el fastfetch de sempre (amb config.jsonc); també si la sortida no és un terminal
@@ -14,7 +14,7 @@ import sys
 
 REAL = "/usr/bin/fastfetch"
 RICE = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
-CONF = os.path.expanduser("~/.config/fastfetch/config.jsonc")
+CONF = RICE + "/fastfetch/dades.jsonc"      # els colors de la paleta (i les dades)
 
 if len(sys.argv) > 1 or not sys.stdout.isatty():
     os.execv(REAL, [REAL] + sys.argv[1:])
@@ -115,7 +115,7 @@ linies = (
 )
 
 # ---- fastfetch dibuixa el logo i, al costat, aquestes línies (cada una és un mòdul "custom") ------------------------------
-cfg = {"logo": dict(conf.get("logo", {}), padding={"top": 1, "right": 3}),
+cfg = {"logo": {"padding": {"top": 0, "right": 3}},      # el logo de sèrie del fastfetch
        "display": {"color": {"keys": keys, "title": title}},
        "modules": [{"type": "custom", "format": l} for l in linies]}
 tmp = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "fastfetch-caixes.json")
