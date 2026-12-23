@@ -75,6 +75,8 @@ rounded corners, soft synthesised sounds and colour palettes that switch live.
 - Own cursor theme, drawn by `rice/bin/cursor` and recoloured with the active palette
 - Matching themes for kitty, GTK, Qt, swaync, rofi, Obsidian and Spotify (spicetify)
 - macOS-style app icons (WhiteSur) with the folders in the palette colour
+- Nemo as the file manager, styled like the GTK open/save dialog: two rounded glass panels, the same
+  menus and selection
 - Qt apps (Dolphin and the rest) use an own Kvantum theme, CromVidre: translucent window background with
   Hyprland's blur behind, list rows and selections as rounded pills, pill-shaped text fields, and the same
   dark panels and cream bars as the rest of the desktop
@@ -277,7 +279,7 @@ Nothing is sent anywhere until you set it up.
 | Super + H | Show keybindings |
 | Super + Enter, Super + Q, Ctrl + Alt + T | Terminal |
 | Super + B | Browser |
-| Super + E | Files |
+| Super + E | Files (Nemo) |
 | Super + A | Claude Desktop |
 | Super + C | Close window |
 | Super + F | Fullscreen |

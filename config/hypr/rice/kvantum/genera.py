@@ -41,6 +41,9 @@ ESTATS = {
     "lineedit-focused": ("#0b0807", 1, "#ffffff", .85),
     # barres de progrés i la de l'espai del disc al Dolphin: com els controls de volum del panell (Fader.qml), un
     # canal fosc amb vora fina i el tros ple en el color del text
+    # menús de clic dret: opacs. Amb la finestra translúcida, els de KvFlat es veien del tot transparents i el text se
+    # solapava amb el que hi havia darrere
+    "menu-normal": ("#0f0b09", 1, "#ffffff", .85),
     "progress-normal": ("#0b0807", 1, "#ffffff", .30),
     "progress-pattern-normal": (TEXT, 1, TEXT, 1.0),
 }
@@ -143,7 +146,7 @@ def svg():
     y0 = 3000
     for n, nom in enumerate(ESTATS):
         # els camps són píndoles (frame.expansion=30 a [LineEdit]): cantons de 15
-        mida = 15 if nom.startswith("lineedit") else 7 if nom.startswith("progress") else F      # = el marc a la pantalla
+        mida = 15 if nom.startswith("lineedit") else 7 if nom.startswith("progress") else 10 if nom.startswith("menu") else F      # = el marc a la pantalla
         arrel.append(peces(nom, 40 + n * 60, y0, *ESTATS[nom], F=mida))
     # la resta d'elements de KvFlat (barres de progrés, caselles, controls lliscants…) tenen l'accent blau: al taronja posta
     for e in arrel.iter():
@@ -162,6 +165,7 @@ def kvconfig():
     general = {
         "translucent_windows": "true",       # el fons de les finestres translúcid; Hyprland hi desenfoca el que hi ha darrere
         "reduce_window_opacity": "18",
+        "reduce_menu_opacity": "0",          # sense això els menús de clic dret es veien del tot transparents
         "blurring": "false",                 # ja ho fa Hyprland
         "popup_blurring": "false",
         # aplicacions que s'han de quedar opaques (vídeo, imatge, màquines virtuals)
@@ -199,6 +203,7 @@ def kvconfig():
         t = t[:m.start(1)] + cos + t[m.end(1):]
     secció("ItemView", {"frame.top": "6", "frame.bottom": "6", "frame.left": "6", "frame.right": "6",
                         "text.margin.left": "6", "text.margin.right": "6"})
+    secció("Menu", {"frame.top": "10", "frame.bottom": "10", "frame.left": "10", "frame.right": "10"})
     secció("Focus", {"frame": "false"})       # sense el requadre de punts del focus
     secció("LineEdit", {"frame.expansion": "30"})
     # píndoles: marc de 7 a dalt i a baix (una barra de 14 queda rodona del tot)

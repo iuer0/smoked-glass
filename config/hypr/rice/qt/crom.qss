@@ -1,12 +1,12 @@
-/* Mateix llenguatge que els menús propis: negre, píndoles amb vora clara, blau quan és actiu */
-QMenu { background-color: #0d0a08; color: #f8e9dc; border: 1px solid rgba(255,255,255,215); border-radius: 10px; padding: 4px; }
-QMenu::item { padding: 2px 18px 2px 24px; border: 1px solid transparent; border-radius: 7px; background: transparent; }
-QMenu::item:selected { background: rgba(255,255,255,34); border-color: rgba(255,255,255,200); }
-QMenu::separator { height: 1px; background: rgba(255,211,173,40); margin: 3px 8px; }
+QMenu { background-color: #0d0a08; color: #f8e9dc; border: 1px solid rgba(255,255,255,215); border-radius: 12px; padding: 5px; }
+QMenu::item { padding: 5px 18px 5px 24px; border: 1px solid transparent; border-radius: 8px; background: transparent; }
+QMenu::item:selected { background: rgba(255,255,255,33); border-color: rgba(255,255,255,200); }
+QMenu::separator { height: 1px; background: rgba(255,211,173,40); margin: 4px 8px; }
 QMenu::icon { padding-left: 6px; }
 QMenuBar { background: #0f0c0a; padding: 3px; }
 QMenuBar::item { padding: 4px 10px; border: 1px solid transparent; border-radius: 10px; background: transparent; }
 QMenuBar::item:selected { background: rgba(255,255,255,30); border-color: rgba(255,255,255,200); }
+/* Mateix llenguatge que els menús propis: negre, píndoles amb vora clara, blau quan és actiu */
 QToolTip { background-color: #0d0a08; color: #f8e9dc; border: 1px solid rgba(255,255,255,215); border-radius: 8px; padding: 4px 8px; }
 QToolBar { background: #0f0c0a; border: none; spacing: 2px; padding: 2px; }
 QPushButton { background: rgba(255,211,173,18); border: 1px solid rgba(255,211,173,40); border-radius: 13px; min-height: 16px; padding: 5px 15px; }
@@ -47,14 +47,18 @@ DolphinMainWindow { background: rgba(8,6,5,150); }
 DolphinMainWindow > QWidget, DolphinViewContainer, QDockWidget > QWidget { background: transparent; }
 QDockWidget { background: transparent; titlebar-close-icon: none; }
 QDockWidget::title { padding: 8px 14px 2px 14px; }
-KFilePlacesView { background: rgba(0,0,0,135); border: 1px solid rgba(255,255,255,46); border-radius: 18px; padding: 8px 4px 8px 6px; margin: 2px 0 6px 8px; }
+KFilePlacesView { background: rgba(0,0,0,135); border: 1px solid rgba(255,255,255,46); border-radius: 18px; padding: 8px 4px 8px 6px; margin: 2px 0 6px 8px; font-size: 11.5pt; }      /* font-size: el mateix cos que el diàleg de fitxers */
 KFilePlacesView QScrollBar:vertical { margin: 12px 2px 12px 0; width: 8px; background: transparent; }
-KItemListContainer { background: rgba(0,0,0,135); border: 1px solid rgba(255,255,255,46); border-radius: 18px; margin: 2px 14px 4px 4px; padding: 6px 8px; }      /* padding: els noms no arriben a la vora */
+KItemListContainer { background: rgba(0,0,0,107); border: 1px solid rgba(255,255,255,46); border-radius: 18px; margin: 2px 14px 4px 4px; padding: 6px 8px; font-size: 11.5pt; }      /* padding: els noms no arriben a la vora */
 KItemListContainer QScrollBar:vertical { margin: 14px 2px 14px 1px; width: 9px; background: transparent; }      /* Dolphin la posa al marge dret, entre el panell i la vora */
 KItemListContainer QScrollBar:horizontal { margin: 0 14px 3px 14px; height: 9px; background: transparent; }
-DolphinStatusBar QLabel { background: transparent; color: rgba(255,240,225,190); }
+DolphinStatusBar QLabel { background: transparent; color: rgba(255,240,225,190); font-size: 11pt; }
 DolphinMainWindow QToolBar { background: transparent; padding: 6px 8px 4px 8px; spacing: 4px; }
 DolphinMainWindow QToolButton { border-radius: 11px; padding: 4px; }
+/* el contingut és translúcid (es veu el fons desenfocat, com al diàleg de fitxers) i els botons de la barra tenen píndola visible */
+KItemListContainer QWidget#qt_scrollarea_viewport, KItemListContainer > QWidget, KItemListView { background: transparent; }
+DolphinMainWindow QToolBar QToolButton { background: rgba(255,255,255,15); border: 1px solid rgba(255,255,255,41); border-radius: 13px; padding: 4px 6px; }
+DolphinMainWindow QToolBar QToolButton:hover { background: rgba(255,255,255,33); border-color: rgba(255,255,255,215); }
 DolphinMainWindow QSplitter::handle { background: transparent; }
 DolphinTabBar::tab { background: rgba(0,0,0,120); border: 1px solid rgba(255,255,255,40); }
 DolphinTabBar::tab:selected { background: #8c4a26; border-color: #f2a66b; }
@@ -66,3 +70,5 @@ DolphinStatusBar QToolButton { margin-right: 10px; }      /* l'espai lliure (amb
 /* la barra de l'espai del disc, com els controls de volum del panell: canal fosc amb vora fina i el tros ple clar */
 KCapacityBar { background: rgba(0,0,0,140); border: 1px solid rgba(255,255,255,64); border-radius: 7px; }
 KCapacityBar::chunk { background: #f8e9dc; border-radius: 6px; margin: 1px; }
+/* els menús de clic dret tenen de pare la finestra: sense això, "DolphinMainWindow > QWidget" els deixava del tot transparents */
+DolphinMainWindow > QMenu, QDockWidget > QMenu, KItemListContainer > QMenu { background-color: #0d0a08; color: #f8e9dc; border: 1px solid rgba(255,255,255,215); border-radius: 12px; padding: 5px; }

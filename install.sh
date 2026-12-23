@@ -31,4 +31,15 @@ else
 fi
 mkdir -p "$HOME/Imatges/Fons"
 "$dst/hypr/rice/bin/cursor" || echo "The CromCursor theme could not be drawn (is librsvg installed?)."
+# Nemo (Super + E): default for folders, with the settings the theme was made for
+if command -v nemo >/dev/null; then
+    xdg-mime default nemo.desktop inode/directory || true
+    gsettings set org.nemo.preferences default-folder-viewer 'list-view' || true
+    gsettings set org.nemo.preferences date-format 'informal' || true
+    gsettings set org.nemo.preferences date-font-choice 'no-mono' || true
+    gsettings set org.nemo.window-state my-computer-expanded true || true
+    gsettings set org.nemo.window-state sidebar-width 230 || true
+    gsettings set org.nemo.window-state sidebar-bookmark-breakpoint 10 || true
+    gsettings set org.nemo.desktop show-desktop-icons false || true
+fi
 echo "Done. Log out and back into Hyprland."

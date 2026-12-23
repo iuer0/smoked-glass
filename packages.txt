@@ -37,6 +37,7 @@ nwg-look
 otf-geist-mono-nerd ttf-jetbrains-mono-nerd
 noto-fonts
 dolphin firefox
+nemo cinnamon-translations
 xdg-desktop-portal-hyprland hyprshot satty
 kate fakeroot
 pipewire-audio libpulse

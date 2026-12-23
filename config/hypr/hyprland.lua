@@ -37,7 +37,7 @@ local rice        = os.getenv("HOME") .. "/.config/hypr/rice"
 hl.env("KITTY_CONFIG_DIRECTORY", rice .. "/kitty")
 
 local terminal    = "kitty"
-local fileManager = "dolphin"
+local fileManager = "nemo"
 local rofi        = "rofi -theme " .. rice .. "/rofi.rasi"
 local menu        = rofi .. " -show drun -show-icons"
 local browser     = "firefox"

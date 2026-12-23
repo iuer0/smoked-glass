@@ -2,3 +2,50 @@
 headerbar, .titlebar, toolbar, .sidebar, placessidebar, stacksidebar { background-color: #0f0c0a; background-image: none; }
 treeview.view, iconview, textview text, .view { background-color: #0b0807; color: #fbefe4; }
 treeview.view:selected, .view:selected, row:selected { background-color: #8c4a26; color: #ffffff; }
+
+/* Diàleg d'obrir/desar fitxers (xdg-desktop-portal-gtk): com el Dolphin, finestra translúcida amb el fons desenfocat
+   darrere i panells negres arrodonits amb la vora fina, la selecció en píndola */
+dialog.background, dialog.csd { background-color: rgba(8,10,12,0.62); }
+dialog headerbar, dialog .titlebar { background-color: transparent; background-image: none; border: none; box-shadow: none; }
+filechooser placessidebar, filechooser .sidebar { background-color: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.18); border-radius: 18px; padding: 6px; margin: 0 4px 6px 8px; }
+filechooser placessidebar list, filechooser placessidebar viewport, filechooser placessidebar scrolledwindow { background-color: transparent; }
+filechooser placessidebar row { background-color: transparent; background-image: none; border-radius: 6px; border: 1px solid transparent; margin: 1px 2px; min-height: 21px; padding: 4px 6px; }      /* com la barra de llocs del Dolphin: sense farciment, selecció amb cantons de 6 */
+filechooser placessidebar row:hover { background-color: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.40); }
+filechooser placessidebar row:selected { background-color: #8c4a26; border-color: #f2a66b; color: #ffffff; }
+filechooser scrolledwindow { background-color: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.18); border-radius: 18px; margin: 0 8px 6px 4px; }
+filechooser treeview.view, filechooser iconview, filechooser .view { background-color: transparent; }
+filechooser treeview.view header button { background-color: transparent; border: none; border-radius: 0; }
+filechooser .pathbar button, filechooser pathbar button { border-radius: 999px; }
+filechooser actionbar, filechooser .dialog-action-box { background-color: transparent; border: none; }
+filechooser entry { background-color: rgba(0,0,0,0.5); }
+
+/* menús contextuals de GTK3 (són popovers): com els de Qt, negre amb la vora d'1 px i sense el gris del tema base */
+popover, popover.background { background-color: #0a0c0f; background-image: none; border: 1px solid rgba(255,255,255,0.84); border-radius: 12px; box-shadow: none; }
+popover.background > box, popover.background > stack, popover.background > grid { background-color: transparent; }
+popover modelbutton { color: #fbefe4; }
+popover separator { background-color: rgba(202,223,239,0.16); }
+
+/* Nemo (el gestor de fitxers): els mateixos estils que el diàleg d'obrir fitxers, perquè es vegin igual. La barra de
+   llocs de Nemo és un arbre (treeview) dins d'un scrolledwindow, no files com la del diàleg */
+.nemo-window, window.nemo-window.background { background-color: rgba(8,10,12,0.62); }
+.nemo-window headerbar, .nemo-window .titlebar, .nemo-window toolbar, .nemo-window .primary-toolbar, .nemo-window statusbar { background-color: transparent; background-image: none; border: none; box-shadow: none; }
+.nemo-window paned > separator { background-color: transparent; background-image: none; border: none; min-width: 4px; }
+.nemo-window scrolledwindow, .nemo-window .frame, .nemo-window frame > border { border: none; }
+/* els dos panells: el de llocs (classe .sidebar) i el del contingut (.nemo-window-pane) */
+.nemo-window .sidebar, .nemo-window .nemo-window-pane { background-color: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.18); border-radius: 18px; }
+.nemo-window .sidebar { padding: 8px 6px; margin: 2px 0 6px 8px; }
+.nemo-window .nemo-window-pane { padding: 8px; margin: 2px 8px 6px 4px; }
+.nemo-window .sidebar .frame, .nemo-window .sidebar .sidebar, .nemo-window .sidebar treeview.view, .nemo-window .sidebar viewport,
+.nemo-window .nemo-window-pane scrolledwindow, .nemo-window .nemo-window-pane .view, .nemo-window .nemo-window-pane viewport { background-color: transparent; border: none; margin: 0; }
+.nemo-window .sidebar treeview.view:hover { background-color: rgba(255,255,255,0.10); }
+/* sense cantons rodons: l'arbre pinta la selecció cel·la per cel·la (fletxa, nom, expulsar) i cada tros s'arrodonia sol */
+.nemo-window .sidebar treeview.view:hover, .nemo-window .sidebar treeview.view:selected, .nemo-window .sidebar treeview.view:selected:focus { border-radius: 0; border: none; outline: none; }
+.nemo-window .sidebar treeview.view:selected, .nemo-window .sidebar treeview.view:selected:focus { background-color: #8c4a26; background-image: none; color: #ffffff; }
+.nemo-window .nemo-window-pane treeview.view:selected, .nemo-window .nemo-window-pane treeview.view:selected:focus { background-color: #8c4a26; color: #ffffff; }
+.nemo-window .nemo-window-pane treeview.view header button { background-color: transparent; background-image: none; border: none; border-radius: 0; box-shadow: none; }
+.nemo-window .path-bar button, .nemo-window .pathbar button { border-radius: 999px; }
+/* barra d'estat de Nemo: transparent i sense ratlla, com el peu del diàleg; files de la barra de llocs de 35 px, com les del diàleg */
+.nemo-window .inline-toolbar, .nemo-window toolbar.inline-toolbar, .nemo-window .statusbar, .nemo-window actionbar, .nemo-window actionbar > revealer > box { background-color: transparent; background-image: none; border: none; box-shadow: none; }
+.nemo-window .sidebar treeview.view { -GtkTreeView-vertical-separator: 10; }
+.nemo-window .sidebar treeview.view { -NemoPlacesTreeView-disk-full-bar-width: 0; -NemoPlacesTreeView-disk-full-bar-radius: 0; }
+.nemo-window .toolbar, .nemo-window box.toolbar { background-color: transparent; background-image: none; border: none; box-shadow: none; }

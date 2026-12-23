@@ -11,9 +11,11 @@ button { border-radius: 999px; }
 entry, spinbutton, combobox button { border-radius: 999px; border: 1px solid rgba(255,255,255,0.43); }
 entry:focus, entry:focus-within { border-color: rgba(255,255,255,0.9); }
 menu, .menu, .context-menu, popover.background > contents, popover.background { border-radius: 12px; }
-menu, .menu, .context-menu, popover.background > contents { background-color: #0d0a08; color: #fbefe4; border: 2px solid rgba(255,255,255,0.84); padding: 5px; }
-menuitem, modelbutton { border-radius: 8px; }
-menuitem:hover, modelbutton:hover { background-color: rgba(255,255,255,0.15); }
+menu, .menu, .context-menu, popover.background > contents { background-color: #0d0a08; color: #fbefe4; border: 1px solid rgba(255,255,255,0.84); padding: 5px; }
+/* els menús de clic dret són iguals a GTK i a Qt (crom.qss): vora d'1 px, files de la mateixa alçada, el que hi ha a sota amb vora en passar-hi */
+menuitem, modelbutton { border-radius: 8px; border: 1px solid transparent; min-height: 20px; padding: 3px 10px; }
+menuitem:hover, modelbutton:hover { background-color: rgba(255,255,255,0.13); border-color: rgba(255,255,255,0.78); }
+menu separator, .menu separator, .context-menu separator { background-color: rgba(255,211,173,0.16); min-height: 1px; margin: 4px 8px; }
 tooltip, tooltip.background { border-radius: 8px; background-color: #0d0a08; border: 1px solid rgba(255,255,255,0.84); }
 scrollbar slider { border-radius: 8px; background-color: rgba(255,255,255,0.28); }
 

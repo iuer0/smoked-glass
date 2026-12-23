@@ -2,6 +2,7 @@
 opaque=kaffeine,kmplayer,subtitlecomposer,kdenlive,vlc,avidemux,avidemux2_qt4,avidemux3_qt4,avidemux3_qt5,kamoso,QtCreator,VirtualBox,VirtualBoxVM,trojita,dragon,digikam,lyx,krita,obs,smplayer,mpv,gimp,shotcut
 popup_blurring=false
 blurring=false
+reduce_menu_opacity=0
 reduce_window_opacity=18
 translucent_windows=true
 author=Tsu Jan (KvFlat); retocat per al rice crom fosc
@@ -345,10 +346,10 @@ inherits=PanelButtonCommand
 
 [Menu]
 inherits=PanelButtonCommand
-frame.top=3
-frame.bottom=3
-frame.left=3
-frame.right=3
+frame.top=10
+frame.bottom=10
+frame.left=10
+frame.right=10
 frame.element=menu
 interior.element=menu
 
